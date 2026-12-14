@@ -1,0 +1,92 @@
+2026-12-14 07:13:39 - shipping_intelligence - INFO - Starting model training pipeline...
+2026-12-14 07:13:39 - shipping_intelligence - INFO - Loading both datasets...
+2026-12-14 07:13:41 - shipping_intelligence - INFO - Combining 50000 + 32065 rows...
+2026-12-14 07:13:41 - shipping_intelligence - INFO - Combined dataset: 82065 rows total
+2026-12-14 07:13:43 - shipping_intelligence - INFO - Removed invalid target values: 0 rows filtered
+2026-12-14 07:13:43 - shipping_intelligence - INFO - Data quality check: NaN=0, Inf=0
+2026-12-14 07:13:43 - shipping_intelligence - INFO - Data split: Training=65652, Testing=16413
+2026-12-14 07:13:43 - shipping_intelligence - INFO - Starting model training...
+2026-12-14 07:15:08 - shipping_intelligence - INFO - Model trained: 200 estimators
+2026-12-14 07:15:08 - shipping_intelligence - INFO - Evaluating model performance...
+2026-12-14 07:15:08 - shipping_intelligence - INFO - Model Performance: R²=0.9830, MAE=±0.043h, RMSE=±0.069h
+2026-12-14 07:15:08 - shipping_intelligence - INFO - Model saved to ../models/delivery_model.pkl
+2026-12-14 07:15:08 - shipping_intelligence - INFO - Metrics saved to ../models/model_metrics.json
+2026-12-14 07:15:08 - shipping_intelligence - INFO - Training complete! R²=0.9830, MAE=0.043
+2026-12-14 07:37:08 - shipping_intelligence - INFO - Metrics loaded successfully: R²=0.9830
+2026-12-14 07:37:08 - shipping_intelligence - INFO - Test: Logging framework verification complete
+2026-12-14 07:37:29 - shipping_intelligence - INFO - Model pickle loaded successfully
+2026-12-14 08:15:55 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 08:15:56 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 08:15:56 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 08:15:56 - shipping_intelligence - INFO - Test log entry
+2026-12-14 08:16:28 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 08:16:28 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 08:16:28 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 08:16:28 - shipping_intelligence - INFO - Prediction request received: {'distance_km': 15.3, 'number_of_stops': 4, 'package_weight_kg': 2.5, 'time_of_day': 14.5, 'traffic_density': 6.0, 'vehicle_type': 'Motorcycle', 'weather': 'Clear'}
+2026-12-14 08:16:28 - shipping_intelligence - INFO - Prediction successful: 1.23h (±0.07h confidence)
+2026-12-14 08:17:23 - shipping_intelligence - INFO - ==================================================
+2026-12-14 08:17:23 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 08:17:23 - shipping_intelligence - INFO - ==================================================
+2026-12-14 08:17:37 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 08:17:37 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 08:17:37 - shipping_intelligence - INFO - Model metrics: R²=0.9832, MAE=0.071, RMSE=0.089
+2026-12-14 08:17:37 - shipping_intelligence - INFO - API ready for predictions on http://127.0.0.1:5000
+2026-12-14 08:19:07 - shipping_intelligence - INFO - ==================================================
+2026-12-14 08:19:28 - shipping_intelligence - INFO - ==================================================
+2026-12-14 08:19:28 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 08:19:28 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:00:57 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:00:57 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 09:00:57 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:01:44 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:01:44 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 09:01:44 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:02:14 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:02:14 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 09:02:14 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:02:26 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 09:02:26 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 09:02:26 - shipping_intelligence - INFO - Model metrics: R²=0.9832, MAE=0.071, RMSE=0.089
+2026-12-14 09:02:26 - shipping_intelligence - INFO - API ready for predictions on http://127.0.0.1:5000
+2026-12-14 09:02:36 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 09:02:36 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 09:02:36 - shipping_intelligence - INFO - Model metrics: R²=0.9832, MAE=0.071, RMSE=0.089
+2026-12-14 09:02:36 - shipping_intelligence - INFO - API ready for predictions on http://127.0.0.1:5000
+2026-12-14 09:02:42 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:02:42 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 09:02:42 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:03:09 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 09:03:09 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 09:03:09 - shipping_intelligence - INFO - Model metrics: R²=0.9832, MAE=0.071, RMSE=0.089
+2026-12-14 09:03:09 - shipping_intelligence - INFO - API ready for predictions on http://127.0.0.1:5000
+2026-12-14 09:21:35 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:21:35 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 09:21:35 - shipping_intelligence - INFO - ==================================================
+2026-12-14 09:22:15 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 09:22:15 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 09:22:15 - shipping_intelligence - INFO - Model metrics: R²=0.9832, MAE=0.071, RMSE=0.089
+2026-12-14 09:22:15 - shipping_intelligence - INFO - API ready for predictions on http://127.0.0.1:5000
+2026-12-14 09:42:07 - shipping_intelligence - INFO - Starting model training pipeline...
+2026-12-14 09:42:07 - shipping_intelligence - INFO - Loading Amazon delivery dataset...
+2026-12-14 09:42:07 - shipping_intelligence - ERROR - Failed to load dataset
+2026-12-14 09:43:36 - shipping_intelligence - INFO - Starting model training pipeline...
+2026-12-14 09:43:36 - shipping_intelligence - INFO - Loading Amazon delivery dataset...
+2026-12-14 09:43:39 - shipping_intelligence - INFO - Dataset: 50000 rows, 13 columns
+2026-12-14 09:43:39 - shipping_intelligence - INFO - Removed invalid target values: 0 rows filtered
+2026-12-14 09:43:39 - shipping_intelligence - INFO - Data quality check: NaN=0, Inf=0
+2026-12-14 09:43:39 - shipping_intelligence - INFO - Data split: Training=40000, Testing=10000
+2026-12-14 09:43:39 - shipping_intelligence - INFO - Starting model training...
+2026-12-14 10:42:15 - shipping_intelligence - INFO - ==================================================
+2026-12-14 10:42:15 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 10:42:15 - shipping_intelligence - INFO - ==================================================
+2026-12-14 10:42:17 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 10:42:17 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 10:42:17 - shipping_intelligence - INFO - Model metrics: R²=0.9832, MAE=0.071, RMSE=0.089
+2026-12-14 10:42:17 - shipping_intelligence - INFO - API ready for predictions on http://127.0.0.1:5000
+2026-12-14 10:42:24 - shipping_intelligence - INFO - ==================================================
+2026-12-14 10:42:24 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-14 10:42:24 - shipping_intelligence - INFO - ==================================================
+2026-12-14 10:42:26 - shipping_intelligence - INFO - Model loaded successfully
+2026-12-14 10:42:26 - shipping_intelligence - INFO - Metrics loaded from file: R²=0.9832, MAE=0.071
+2026-12-14 10:42:26 - shipping_intelligence - INFO - Model metrics: R²=0.9832, MAE=0.071, RMSE=0.089
+2026-12-14 10:42:26 - shipping_intelligence - INFO - API ready for predictions on http://127.0.0.1:5000

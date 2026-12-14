@@ -1,0 +1,8 @@
+{
+  "r2_score": 0.9832338758648806,
+  "mae": 0.07060843146642766,
+  "rmse": 0.08899013583618252,
+  "train_samples": 40000,
+  "test_samples": 10000,
+  "model_type": "GradientBoostingRegressor"
+}

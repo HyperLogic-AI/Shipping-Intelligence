@@ -1,0 +1,9 @@
+2026-12-15 00:04:50 - shipping_intelligence - INFO - ==================================================
+2026-12-15 00:04:50 - shipping_intelligence - INFO - Shipping Intelligence API Server Starting
+2026-12-15 00:04:50 - shipping_intelligence - INFO - ==================================================
+2026-12-15 00:10:08 - shipping_intelligence - ERROR - Error loading model: No module named '_loss'
+Traceback (most recent call last):
+  File "C:\Users\METAKING\Desktop\New folder (7)\New folder (13)\code\server.py", line 76, in load_model
+    MODEL_DATA = pickle.load(f)
+                 ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named '_loss'

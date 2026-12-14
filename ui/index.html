@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shipping Intelligence</title>
+<link rel="stylesheet" href="/static/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<svg id="lg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="dock">
+  <span id="apiStatus" class="badge badge-offline glass">● Connecting...</span>
+  <button type="button" id="sndBtn" class="icon-btn glass" aria-label="Toggle sound effects" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w1" d="M16 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>
+  </button>
+  <div class="accent-wrap">
+    <button type="button" id="accBtn" class="icon-btn glass" aria-label="Accent color" aria-expanded="false"><i class="dot"></i></button>
+    <div id="accPop" class="acc-pop glass" role="dialog" aria-label="Accent color">
+      <div class="acc-title">Theme</div>
+      <div class="themes" id="themes"></div>
+      <div class="acc-title">Accent color</div>
+      <div class="swatches" id="swatches"></div>
+      <p class="acc-hint">Tap a selected color again to change it, or use + to add your own.</p>
+      <button type="button" id="accReset" class="acc-reset">Reset colors</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1 id="heroTitle" aria-label="Shipping Intelligence">Shipping Intelligence</h1>
+    <p class="subtitle">Delivery time forecasts, from route to doorstep.</p>
+  </div>
+  <a class="cue" href="#app" aria-label="Scroll to the dashboard"><i></i></a>
+</header>
+
+<main id="app" class="wrap">
+  <nav class="tabs glass" role="tablist" aria-label="Dashboard sections">
+    <span class="pill" aria-hidden="true"></span>
+    <button type="button" role="tab" class="tab active" data-tab="predict" aria-selected="true">Predict</button>
+    <button type="button" role="tab" class="tab" data-tab="perf" aria-selected="false">Model Performance</button>
+  </nav>
+
+  <section id="panel-predict" class="panel" role="tabpanel">
+    <div class="glass preset-bar">
+      <span class="preset-label">Quick scenarios</span>
+      <div class="preset-buttons">
+        <button type="button" class="preset-btn" onclick="applyPreset('express', this)">⚡ Express Clear</button>
+        <button type="button" class="preset-btn active" onclick="applyPreset('standard', this)">⚖️ Standard Ops</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('stormy', this)">🌦️ Stormy Port</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('gridlock', this)">🚨 Severe Gridlock</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <section class="glass card reveal">
+        <h2>Route &amp; conditions</h2>
+
+        <div class="selector-block">
+          <div class="selector-title-row">
+            <span class="selector-title">Route mode</span>
+            <div class="mode-toggle" role="group" aria-label="Route input mode">
+              <button type="button" id="modeCitiesBtn" class="mode-btn active" onclick="setRouteMode('cities')">🌍 By Cities</button>
+              <button type="button" id="modeDistanceBtn" class="mode-btn" onclick="setRouteMode('distance')">📏 Distance Only</button>
+            </div>
+          </div>
+          <div id="citiesModePanel" class="route-select-grid">
+            <div class="route-field"><label for="originSelect">Origin</label>
+              <select id="originSelect" class="route-select" onchange="onRouteChange()"><option value="Tehran" selected>Tehran (IR)</option><option value="Bandar Abbas">Bandar Abbas (IR)</option><option value="Dubai">Dubai (UAE)</option><option value="Istanbul">Istanbul (TR)</option><option value="Doha">Doha (QA)</option><option value="Muscat">Muscat (OM)</option><option value="Shanghai">Shanghai (CN)</option><option value="Singapore">Singapore (SG)</option><option value="Rotterdam">Rotterdam (NL)</option><option value="Hamburg">Hamburg (DE)</option><option value="London">London (UK)</option><option value="Los Angeles">Los Angeles (US)</option></select></div>
+            <div class="route-field"><label for="destSelect">Destination</label>
+              <select id="destSelect" class="route-select" onchange="onRouteChange()"><option value="Tehran">Tehran (IR)</option><option value="Bandar Abbas">Bandar Abbas (IR)</option><option value="Dubai" selected>Dubai (UAE)</option><option value="Istanbul">Istanbul (TR)</option><option value="Doha">Doha (QA)</option><option value="Muscat">Muscat (OM)</option><option value="Shanghai">Shanghai (CN)</option><option value="Singapore">Singapore (SG)</option><option value="Rotterdam">Rotterdam (NL)</option><option value="Hamburg">Hamburg (DE)</option><option value="London">London (UK)</option><option value="Los Angeles">Los Angeles (US)</option></select></div>
+          </div>
+          <div class="distance-row">
+            <span class="distance-label" id="distanceModeLabel">Calculated Route Distance:</span>
+            <div class="numeric-inline">
+              <input type="number" id="distance_km" class="num-input" min="10" max="25000" step="10" value="1210" oninput="onDistanceInput()" />
+              <span class="unit-tag">km</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="selector-block">
+          <div class="selector-title">Transport mode</div>
+          <div class="option-grid four-grid" id="transportOptions">
+            <button type="button" class="opt-btn" data-val="air" data-speed="700" onclick="selectTransport(this)"><strong>✈️ Air Freight</strong><span>Fastest (~700 km/h)</span></button>
+            <button type="button" class="opt-btn active" data-val="truck" data-speed="65" onclick="selectTransport(this)"><strong>🚚 Road Truck</strong><span>Standard (~65 km/h)</span></button>
+            <button type="button" class="opt-btn" data-val="rail" data-speed="55" onclick="selectTransport(this)"><strong>🚆 Rail Freight</strong><span>Heavy (~55 km/h)</span></button>
+            <button type="button" class="opt-btn" data-val="sea" data-speed="35" onclick="selectTransport(this)"><strong>🚢 Sea Freight</strong><span>Economy (~35 km/h)</span></button>
+          </div>
+        </div>
+
+        <div class="selector-block">
+          <div class="selector-title-row">
+            <span class="selector-title">Planned lead time</span>
+            <div class="numeric-inline">
+              <input type="number" id="lead_numeric" class="num-input" min="0.5" max="60" step="0.5" value="4.0" oninput="onNumericLeadInput()" />
+              <span class="unit-tag">days</span>
+            </div>
+          </div>
+          <div class="option-grid" id="leadOptions">
+            <button type="button" class="opt-btn" data-val="2.0" onclick="selectOption('lead', this)"><strong>Express (2d)</strong><span>Short / Fast Lane</span></button>
+            <button type="button" class="opt-btn active" data-val="4.0" onclick="selectOption('lead', this)"><strong>Standard (4d)</strong><span>Regular Regional</span></button>
+            <button type="button" class="opt-btn" data-val="8.0" onclick="selectOption('lead', this)"><strong>Long-Haul (8d)</strong><span>Extended Corridor</span></button>
+          </div>
+        </div>
+
+        <div class="selector-block">
+          <div class="selector-title">Loading, unloading &amp; customs</div>
+          <div class="option-grid" id="opsOptions">
+            <button type="button" class="opt-btn" data-val="2.0" onclick="selectOption('ops', this)"><strong>Fast Ops (~2h)</strong><span>Pre-cleared &amp; Quick</span></button>
+            <button type="button" class="opt-btn active" data-val="4.0" onclick="selectOption('ops', this)"><strong>Normal Ops (~4h)</strong><span>Standard Handling</span></button>
+            <button type="button" class="opt-btn" data-val="8.5" onclick="selectOption('ops', this)"><strong>Heavy Ops (~8.5h)</strong><span>Customs &amp; Queue</span></button>
+          </div>
+        </div>
+
+        <div class="selector-block">
+          <div class="selector-title">Traffic &amp; port congestion</div>
+          <div class="option-grid" id="congOptions">
+            <button type="button" class="opt-btn" data-val="1.5" onclick="selectOption('cong', this)"><strong>Clear Route</strong><span>Smooth Traffic &amp; Port</span></button>
+            <button type="button" class="opt-btn active" data-val="5.5" onclick="selectOption('cong', this)"><strong>Moderate Jam</strong><span>Some Slowdowns</span></button>
+            <button type="button" class="opt-btn" data-val="9.0" onclick="selectOption('cong', this)"><strong>Severe Bottleneck</strong><span>Heavy Gridlock / Port</span></button>
+          </div>
+        </div>
+
+        <div class="selector-block">
+          <div class="selector-title">Weather</div>
+          <div class="option-grid four-grid" id="weatherOptions">
+            <button type="button" class="opt-btn" data-val="0.10" onclick="selectOption('weather', this)"><strong>☀️ Clear Sky</strong><span>Optimal Visibility</span></button>
+            <button type="button" class="opt-btn active" data-val="0.40" onclick="selectOption('weather', this)"><strong>🌦️ Light Rain</strong><span>Mild Slowdown</span></button>
+            <button type="button" class="opt-btn" data-val="0.70" onclick="selectOption('weather', this)"><strong>🌧️ Heavy Rain</strong><span>Wet / Reduced Speed</span></button>
+            <button type="button" class="opt-btn" data-val="0.92" onclick="selectOption('weather', this)"><strong>⛈️ Severe Storm</strong><span>High Disruption Risk</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass card prediction-card reveal">
+        <div class="pred-header">
+          <h2>Your ETA forecast</h2>
+          <span id="tierBadge" class="tier-badge tier-medium">MODERATE DELAY WATCH</span>
+        </div>
+
+        <svg viewBox="0 0 520 110" class="route-svg" aria-label="Live route">
+          <defs>
+            <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#9fd2ff" /><stop offset="55%" stop-color="#ffffff" /><stop offset="100%" stop-color="#b9a8ff" />
+            </linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          </defs>
+          <path d="M 36 80 Q 160 15 260 55 T 484 32" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4" stroke-linecap="round" />
+          <path id="activeRoutePath" d="M 36 80 Q 160 15 260 55 T 484 32" fill="none" stroke="url(#routeGrad)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+          <circle cx="36" cy="80" r="6" fill="#9fd2ff" filter="url(#glow)" />
+          <text id="routeOriginLabel" x="36" y="102" font-size="10" text-anchor="middle" font-weight="700">TEHRAN</text>
+          <text id="routeDistLabel" x="260" y="20" font-size="11" text-anchor="middle" font-weight="700">1,210 km</text>
+          <circle cx="484" cy="32" r="6" fill="#b9a8ff" filter="url(#glow)" />
+          <text id="routeDestLabel" x="484" y="54" font-size="10" text-anchor="middle" font-weight="700">DUBAI</text>
+          <circle r="5.5" fill="#fff" filter="url(#glow)"><animateMotion id="routePulse" dur="4s" repeatCount="indefinite" path="M 36 80 Q 160 15 260 55 T 484 32" /></circle>
+        </svg>
+
+        <div class="output-hero">
+          <div>
+            <span class="output-tag">Predicted total delivery</span>
+            <div class="output-hrs" id="predHours">102.9 hrs</div>
+            <small style="color: #999; font-size: 11px; margin-top: 2px; display: block;">Sample: Tehran → Dubai (1,210 km)</small>
+            <div class="output-days" id="predDays">4.29 days • Window: 100.5–105.3 hrs</div>
+          </div>
+          <div class="risk-gauge-wrap">
+            <svg viewBox="0 0 100 100" class="risk-svg"><circle cx="50" cy="50" r="40" class="gauge-bg" /><circle cx="50" cy="50" r="40" class="gauge-fill" id="riskArc" /></svg>
+            <div class="risk-center"><span id="riskNumber">44%</span><small>risk</small></div>
+          </div>
+        </div>
+
+        <div class="timeline-stages" id="stagesBar">
+          <div class="stage active"><span>Order</span><em></em></div>
+          <div class="stage active"><span>Port / Load</span><em></em></div>
+          <div class="stage active"><span>Transit</span><em></em></div>
+          <div class="stage active"><span>Customs</span><em></em></div>
+        </div>
+
+        <div class="delay-note" id="delayNoteBox">Moderate traffic or rain/wind may add mild schedule variation.</div>
+
+        <div class="factors-block">
+          <div class="factors-title">Active conditions</div>
+          <ul class="factors-list" id="factorsList"></ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="panel-perf" class="panel" role="tabpanel" hidden>
+    <p class="glass card">Historical model test on the included local-delivery dataset. The current dashboard uses a formula-based estimate, not this model; its accuracy is not measured. The charts below contain illustrative data.</p>
+    <div class="kpi-grid">
+      <div class="glass kpi-card reveal"><span class="kpi-label">Historical test R²</span><span class="kpi-val" id="kpiR2">0.9832</span><span class="kpi-note" id="kpiAcc">Variance explained, not prediction accuracy</span></div>
+      <div class="glass kpi-card reveal"><span class="kpi-label">Historical test MAE</span><span class="kpi-val" id="kpiMae">0.0706 hrs</span><span class="kpi-note" id="kpiRmse">Test RMSE: 0.0890 hrs</span></div>
+      <div class="glass kpi-card reveal"><span class="kpi-label">Historical test MAE in minutes</span><span class="kpi-val" id="kpiVarMae">4.24 min</span><span class="kpi-note" id="kpiVarTrain">Mean absolute error, not a guarantee</span></div>
+      <div class="glass kpi-card reveal"><span class="kpi-label">Test samples</span><span class="kpi-val" id="kpiTestCount">10,000</span><span class="kpi-note" id="kpiSplitInfo">40,000 Train / 10,000 Test (80/20)</span></div>
+    </div>
+    <div class="charts-grid">
+      <div class="glass card reveal"><h2>Example drivers (%)</h2><div class="chart-box"><canvas id="keyFactorsChart"></canvas></div></div>
+      <div class="glass card reveal"><h2>Example traffic bands</h2><div class="chart-box"><canvas id="delayBandsChart"></canvas></div></div>
+      <div class="glass card reveal wide"><h2>Example orders</h2><div class="chart-box"><canvas id="orderCompareChart"></canvas></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/bg.js"></script>
+<script src="/static/glass.js"></script>
+<script src="/static/fx.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
