@@ -382,7 +382,7 @@ This project is provided as-is for logistics and ML demonstration purposes.
 
 - **Project Version**: 2.0 Final
 - **Model Version**: 1.5
-- 
+  
 - **Status**: ✅ Production Ready
 
 ---
